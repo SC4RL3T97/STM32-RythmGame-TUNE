@@ -2,14 +2,12 @@
 
 [한국어](MUSIC.md) · **English** · [Home](../README.en.md) · [Scoring](ENGINE.en.md)
 
-## Replace the sample
+## Add a second song
 
-1. Open [Test.mid](../midi/Test.mid) in a MIDI editor such as FL Studio. Solo each track, then change the first bar of the melody.
-2. Keep the track names and tempo. Export to `midi/MyLoop.mid`. Type 1 with PPQN timing is recommended. The reader accepts MIDI types 0 and 1 with PPQN timing. SMPTE timing is unsupported.
-3. Edit the first entry in [catalog.json](../catalog.json). Set `midi` to `MyLoop.mid`, `title` to `MY LOOP` and `revision` to 2. Update `bpm` if you changed the tempo.
-4. Run `python -B build.py` from the repository root. Inspect `generated/` for charts. Flash `build/TUNE.bin`. To restore the original sample, run `python tools/template.py`. This overwrites Test.mid. Restore the corresponding catalog entry too.
-
-## How tracks become inputs
+1. Open [Test.mid](../midi/Test.mid) in a MIDI editor such as FL Studio. Edit the melody, backing and drums independently. Keep the track names below.
+2. Export as `midi/MyLoop.mid` so the sample remains available. Use Standard MIDI File type 1 with PPQN timing to preserve separate tracks. The parser also accepts type 0. SMPTE timing is unsupported.
+3. Add a second entry to [catalog.json](../catalog.json) as shown below. Match the BPM and preview range to your song.
+4. Follow the [build instructions](../README.en.md). Run `python -B build.py` at the repository root, then flash the new `build/TUNE.bin`. The prebuilt release contains only the sample.
 
 | Track name | Role | Sample arrangement |
 |---|---|---|
@@ -19,14 +17,13 @@
 
 Preserve track names. Without them, the reader uses pitch and instrument program to infer parts, so a low melody could become backing. Channel 10 always takes precedence for drums.
 
-The default generator in [pack.py](../tools/pack.py) provides a starting point for playtesting. Easy uses single taps with at least 375 ms between attacks. Hard allows 262.5 ms and Expert allows 100 ms. Melody notes omitted on lower difficulties play automatically. Expert groups closely spaced pitches under one press and preserves their relative delays. When spacing permits, sustained pitches become holds and kick or snare hits become opposite-hand chord accents. The sample levels 2, 4 and 6 are display values.
-
-## Add another song
-
-Keep the first JSON object. Append an object like this to the same array and provide the corresponding MIDI.
+### Two-song catalog
 
 ```json
-{"id":"MyLoop","slot":2,"revision":1,"title":"MY LOOP","artist":"TUNE","bpm":120,"beat":8,"beats":24,"midi":"MyLoop.mid"}
+[
+  {"id":"Test","slot":1,"revision":1,"title":"PULSE LAB","artist":"TUNE","bpm":120,"beat":8,"beats":24,"midi":"Test.mid"},
+  {"id":"MyLoop","slot":2,"revision":1,"title":"MY LOOP","artist":"TUNE","bpm":120,"beat":8,"beats":24,"midi":"MyLoop.mid"}
+]
 ```
 
 - Use a C identifier beginning with a letter for `id`. Paths are relative to midi. Give each song a distinct ID, filename stem and slot.
@@ -35,16 +32,30 @@ Keep the first JSON object. Append an object like this to the same array and pro
 - `beat` sets the preview start and `beats` sets its length. At 120 BPM the example starts four seconds into the music and plays for twelve seconds. Keep the preview within the song. Check the fixed-BPM count-in and preview separately for songs with tempo changes.
 - The converter allows up to 180 seconds including lead-in and tail, 8,192 inputs per difficulty and 65,535 notes per song. Flash can fill up sooner.
 
+## How the four lanes are assigned
+
+[pack.py](../tools/pack.py) takes timing from melody onsets. Simultaneous pitches share a key. Lane selection follows a repeating pattern, with adjustments for occupied lanes and repeated taps. Pitch does not determine the button.
+
+| Mode | Minimum melody gap | Preferred pattern | Inputs in Test.mid | Holds included | Added drum hits |
+|---|---:|---|---:|---:|---:|
+| EASY | 375 ms | ACBD | 60 | 0 | 0 |
+| HARD | 262.5 ms | ADBCDBCA | 68 | 4 | 8 |
+| EXPERT | 100 ms | ACBDADBCBDACBCAD | 113 | 4 | 11 |
+
+Easy and Hard play skipped notes automatically. Expert groups closer notes with the previous input while preserving their delays. On Hard and Expert, a note can become a hold if at least 375 ms remains after reserving 100 ms before the next input. Holds are capped at four seconds. Otherwise, a simultaneous kick or snare may add a second key on the other hand if both neighboring gaps are at least 200 ms. The generator checks every eighth melody input on Hard and every fourth on Expert, starting with the first. Levels 2, 4 and 6 are fixed labels.
+
 ## Edit a chart by hand
 
 Build once, then copy all three charts. Set `"manual": true` on the corresponding song in the catalog.
 
 ```sh
-mkdir -p charts/Test
+mkdir -p charts/MyLoop
 for mode in easy hard expert; do
-  cp "generated/Test.$mode.chart.json" "charts/Test/$mode.chart.json"
+  cp "generated/MyLoop.$mode.chart.json" "charts/MyLoop/$mode.chart.json"
 done
 ```
+
+For example, if you copied Test.mid unchanged, the second entry in `charts/MyLoop/expert.chart.json` under `triggers` is `[8000, 2, [1]]`. Change it to `[8000, 3, [1]]` to move the note at 0.5 seconds from C to D. Keep `"manual": true` on MyLoop and rebuild. `generated/` is overwritten in automatic mode. If you change the MIDI, back up your edits and regenerate matching charts.
 
 Times use 16,000 samples per second. The converter adds the two-second lead-in. Lanes 0–3 map to A–D.
 
@@ -55,3 +66,5 @@ Times use 16,000 samples per second. The converter adds the two-second lead-in. 
 | accents | [time, lane, index in all notes, part, pitch] |
 
 Move the corresponding hold whenever its trigger moves. Leave the melody array intact so the converter can check it against the MIDI. Test hand balance, hold conflicts, repetition and chorus density on real buttons. A simulated perfect run cannot tell you whether a chart feels comfortable. Git ignores personal MIDI, manual charts and firmware binaries by default.
+
+To restore the sample, `python tools/template.py` overwrites `midi/Test.mid`.

@@ -11,6 +11,10 @@ A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and 
 
 **[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [문제 해결 기록](docs/DEBUG.md)**
 
+## 내 곡 추가하기
+
+FL Studio 등 MIDI 편집기에서 [Test.mid](midi/Test.mid)를 열고 **연주음(Main - Playable), 배경음(Backing), 드럼(Drums)** 세 트랙을 편집하세요. 새 파일로 저장한 뒤 [catalog.json](catalog.json)에 등록하고 빌드하면 EASY·HARD·EXPERT 채보가 자동으로 만들어집니다. [두 번째 곡 추가와 노트 직접 편집](docs/MUSIC.md)
+
 ## 빌드 없이 바로 설치하기
 
 **[TUNE v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)** · [NUCLEO-F401RE BIN](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/download/v1.0.0/TUNE-NUCLEO-F401RE-v1.0.0.bin) · [ST UM1724, Table 29](https://www.st.com/resource/en/user_manual/DM00105823-.pdf#page=59)

@@ -8,6 +8,10 @@ Play the melody with four buttons. Miss a note and that sound drops out while th
 
 **[Controls and wiring](docs/PLAY.en.md) · [Add a MIDI file](docs/MUSIC.en.md) · [Firmware design](docs/ENGINE.en.md) · [Troubleshooting](docs/DEBUG.en.md)**
 
+## Add your own song
+
+Open [Test.mid](midi/Test.mid) in a MIDI editor such as FL Studio. Edit the three tracks **Main - Playable** (player melody), **Backing** (accompaniment) and **Drums** (percussion). Export a new file, add it to [catalog.json](catalog.json) and rebuild. The build generates Easy, Hard and Expert charts automatically. [Add a second song and edit individual notes](docs/MUSIC.en.md).
+
 ## Flash the prebuilt firmware
 
 **[TUNE v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)** · [NUCLEO-F401RE BIN](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/download/v1.0.0/TUNE-NUCLEO-F401RE-v1.0.0.bin) · [ST UM1724, Table 29](https://www.st.com/resource/en/user_manual/DM00105823-.pdf#page=59)

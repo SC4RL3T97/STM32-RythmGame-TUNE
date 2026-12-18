@@ -4,14 +4,12 @@
 
 [처음으로](../README.md) · [판정 엔진](ENGINE.md)
 
-## 가장 짧은 실습
+## 예제곡을 유지하고 두 번째 곡 추가하기
 
-1. [Test.mid](../midi/Test.mid)를 FL Studio 등 MIDI 편집기에서 엽니다. 세 트랙을 따로 들어 보고 첫 마디의 멜로디를 바꿉니다.
-2. 트랙 이름과 템포를 유지해 `midi/MyLoop.mid`로 내보냅니다. MIDI 형식 1과 PPQN 시간축을 권장합니다. 내장 리더는 형식 0과 1을 지원하며 SMPTE는 지원하지 않습니다.
-3. [catalog.json](../catalog.json)의 첫 항목에서 `midi`를 `MyLoop.mid`, `title`을 `MY LOOP`, `revision`을 2로 바꿉니다. 템포까지 바꿨다면 `bpm`도 맞춥니다.
-4. 저장소 루트에서 `python -B build.py`를 실행합니다. 생성 파일은 `generated/`, 보드에 올릴 파일은 `build/TUNE.bin`입니다. 원래 예제 파일은 `python tools/template.py`로 재생성할 수 있습니다. 이 명령은 Test.mid를 덮어씁니다.
-
-## 트랙과 채보
+1. FL Studio 등 MIDI 편집기에서 [Test.mid](../midi/Test.mid)를 엽니다. 아래 트랙 이름을 유지하면서 연주음, 배경음, 드럼을 각각 편집합니다.
+2. 원본을 남겨 두고 `midi/MyLoop.mid`로 내보냅니다. 트랙을 분리하려면 MIDI 형식 1과 PPQN 시간축을 권장합니다. 변환기는 형식 0도 지원하며 SMPTE는 지원하지 않습니다.
+3. [catalog.json](../catalog.json)에 아래처럼 두 번째 항목을 추가합니다. BPM과 미리듣기 구간은 실제 곡에 맞춥니다.
+4. [빌드 환경](../README.md)을 준비하고 저장소 루트에서 `python -B build.py`를 실행합니다. 새로 생성된 `build/TUNE.bin`을 보드에 기록하세요. 릴리스의 기본 BIN에는 예제곡만 들어 있습니다.
 
 | MIDI 트랙 이름 | 역할 | 예제 |
 |---|---|---|
@@ -21,14 +19,13 @@
 
 트랙 이름을 잃으면 저음역과 악기 번호로 멜로디와 반주를 추정합니다. 이때 저음 멜로디가 반주로 바뀔 수 있으므로 이름을 보존하세요. 드럼은 채널 10이 우선합니다.
 
-[pack.py](../tools/pack.py)의 기본 규칙은 새 곡을 시험하기 위한 출발점입니다. EASY는 단타 중심으로 최소 375ms, HARD는 262.5ms, EXPERT는 100ms 간격을 둡니다. 낮은 난이도에서 생략한 음은 자동으로 연주됩니다. EXPERT는 가까운 연주음을 한 키에 묶되 각 음의 상대 시차를 보존합니다. 여유가 있을 때만 지속음을 홀드로, 킥·스네어를 반대 손의 동시 입력으로 만듭니다. 레벨 2·4·6은 예제 표시값입니다.
-
-## 두 번째 곡을 추가할 때
-
-기존 항목을 유지하고 JSON 배열에 아래 형식의 객체를 추가합니다. MIDI 파일도 함께 준비해야 합니다.
+### 두 곡을 등록한 catalog.json
 
 ```json
-{"id":"MyLoop","slot":2,"revision":1,"title":"MY LOOP","artist":"TUNE","bpm":120,"beat":8,"beats":24,"midi":"MyLoop.mid"}
+[
+  {"id":"Test","slot":1,"revision":1,"title":"PULSE LAB","artist":"TUNE","bpm":120,"beat":8,"beats":24,"midi":"Test.mid"},
+  {"id":"MyLoop","slot":2,"revision":1,"title":"MY LOOP","artist":"TUNE","bpm":120,"beat":8,"beats":24,"midi":"MyLoop.mid"}
+]
 ```
 
 - `id`는 영문자로 시작하는 C 식별자입니다. 경로는 midi 폴더 기준입니다. 곡마다 id, 파일명과 slot을 다르게 지정하세요.
@@ -37,17 +34,33 @@
 - 미리듣기 시작 박과 길이는 beat, beats입니다. 예제는 8박(4초) 후 24박(12초)을 재생합니다. 곡 끝을 넘지 않게 정하세요. 템포가 바뀌는 곡은 안내 박자와 미리듣기가 고정 BPM에 맞는지 별도로 확인하세요.
 - 변환기 한도는 준비·종료 여유 포함 180초, 난이도당 8,192개 입력, 곡당 65,535음입니다. 이 수치 안에서도 플래시가 먼저 부족할 수 있습니다.
 
+## 4레인 채보가 만들어지는 방식
+
+[pack.py](../tools/pack.py)는 연주음의 시작 시각을 기준으로 노트를 만듭니다. 동시에 시작하는 화음은 한 키로 묶습니다. 음높이와 버튼은 고정 대응하지 않습니다. 아래 패턴을 반복하면서 사용 중인 레인을 피하고 직전 단타와 다른 레인을 우선합니다.
+
+| 난이도 | 연주음 최소 간격 | 기본 레인 순서 | Test.mid 총 입력 | 그중 홀드 | 그중 드럼 동타 추가분 |
+|---|---:|---|---:|---:|---:|
+| EASY | 375 ms | ACBD | 60 | 0 | 0 |
+| HARD | 262.5 ms | ADBCDBCA | 68 | 4 | 8 |
+| EXPERT | 100 ms | ACBDADBCBDACBCAD | 113 | 4 | 11 |
+
+EASY와 HARD에서 간격이 너무 짧아 생략된 음은 자동 재생됩니다. EXPERT에서는 앞 입력에 묶어 원래 시차대로 재생합니다. HARD와 EXPERT는 다음 입력까지 100ms를 비워 두고도 375ms 이상 유지할 수 있는 음을 최대 4초의 홀드로 만듭니다. 홀드가 없고 앞뒤 간격이 각각 200ms 이상이면 같은 시각의 킥이나 스네어를 반대 손의 빈 레인에 추가할 수 있습니다. 첫 연주음부터 HARD는 8개마다, EXPERT는 4개마다 이 조건을 확인합니다. 표시 레벨 2·4·6은 고정값입니다.
+
 ## 수동 편집
 
 자동 빌드 후 아래처럼 복사합니다. 이후 곡의 JSON 항목에 `"manual": true`를 추가하면 세 파일을 직접 읽습니다.
 
 ```sh
-mkdir -p charts/Test
+mkdir -p charts/MyLoop
 for mode in easy hard expert; do
-  cp "generated/Test.$mode.chart.json" "charts/Test/$mode.chart.json"
+  cp "generated/MyLoop.$mode.chart.json" "charts/MyLoop/$mode.chart.json"
 done
 ```
+
+예를 들어 Test.mid를 그대로 복사했다면 `charts/MyLoop/expert.chart.json`의 `triggers` 두 번째 항목은 `[8000, 2, [1]]`입니다. `[8000, 3, [1]]`로 바꾸면 곡 시작 0.5초의 C 노트가 D로 이동합니다. MyLoop 항목에 `"manual": true`를 넣은 상태로 다시 빌드하세요. 자동 모드에서는 `generated/`가 덮어써집니다. MIDI를 수정했다면 수동 채보를 백업한 뒤 새 MIDI에 맞게 다시 생성하세요.
 
 시간 단위는 초당 16,000샘플이며 준비 시간 2초는 변환기가 더합니다. 레인 0~3은 A~D입니다. `triggers`의 행은 [시점, 레인, 멜로디 인덱스 배열], `holds`는 [시점, 레인, 길이], `accents`는 [시점, 레인, 전체 음표 인덱스, 파트, 음높이]입니다. 홀드 머리를 옮길 때 holds도 같이 옮기세요. melody 배열은 원본 대조용입니다.
 
 플레이 테스트로 확인할 사항은 양손 분배, 홀드 중 손 충돌, 반복 패턴과 후렴의 밀도입니다. 자동 판정 성공만으로 실제 손의 편안함을 보장할 수 없습니다. 개인 MIDI와 수동 채보, 출력 BIN은 기본적으로 Git 추적에서 제외됩니다.
+
+예제곡 복원 명령 `python tools/template.py`는 `midi/Test.mid`를 덮어씁니다.
