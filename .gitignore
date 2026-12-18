@@ -16,7 +16,7 @@ __pycache__/
 *.pptx
 *.mid
 *.midi
-!/midi/Pulse.mid
+!/midi/Test.mid
 /charts/
 .env*
 core

@@ -25,6 +25,12 @@
 
 ## 부품 및 연결
 
+**[TUNE v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)** · [NUCLEO-F401RE BIN](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/download/v1.0.0/TUNE-NUCLEO-F401RE-v1.0.0.bin) · [ST UM1724, Table 29](https://www.st.com/resource/en/user_manual/DM00105823-.pdf#page=59)
+
+![보드 핀과 모듈별 결선도](wiring.png)
+
+![전원 분기 및 펌웨어 설치 순서](setup.png)
+
 | 장치 | 수량 | 보드 → 모듈 |
 |---|---:|---|
 | NUCLEO-F401RE | 1 | STM32F401RE, Cortex-M4 |

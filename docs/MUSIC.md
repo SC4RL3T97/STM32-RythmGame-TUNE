@@ -6,10 +6,10 @@
 
 ## 가장 짧은 실습
 
-1. [Pulse.mid](../midi/Pulse.mid)를 FL Studio 등 MIDI 편집기에서 엽니다. 세 트랙을 따로 들어 보고 첫 마디의 멜로디를 바꿉니다.
+1. [Test.mid](../midi/Test.mid)를 FL Studio 등 MIDI 편집기에서 엽니다. 세 트랙을 따로 들어 보고 첫 마디의 멜로디를 바꿉니다.
 2. 트랙 이름과 템포를 유지해 `midi/MyLoop.mid`로 내보냅니다. MIDI 형식 1과 PPQN 시간축을 권장합니다. 내장 리더는 형식 0과 1을 지원하며 SMPTE는 지원하지 않습니다.
 3. [catalog.json](../catalog.json)의 첫 항목에서 `midi`를 `MyLoop.mid`, `title`을 `MY LOOP`, `revision`을 2로 바꿉니다. 템포까지 바꿨다면 `bpm`도 맞춥니다.
-4. 저장소 루트에서 `python -B build.py`를 실행합니다. 생성 파일은 `generated/`, 보드에 올릴 파일은 `build/TUNE.bin`입니다. 원래 예제 파일은 `python tools/template.py`로 재생성할 수 있습니다. 이 명령은 Pulse.mid를 덮어씁니다.
+4. 저장소 루트에서 `python -B build.py`를 실행합니다. 생성 파일은 `generated/`, 보드에 올릴 파일은 `build/TUNE.bin`입니다. 원래 예제 파일은 `python tools/template.py`로 재생성할 수 있습니다. 이 명령은 Test.mid를 덮어씁니다.
 
 ## 트랙과 채보
 
@@ -42,9 +42,9 @@
 자동 빌드 후 아래처럼 복사합니다. 이후 곡의 JSON 항목에 `"manual": true`를 추가하면 세 파일을 직접 읽습니다.
 
 ```sh
-mkdir -p charts/Pulse
+mkdir -p charts/Test
 for mode in easy hard expert; do
-  cp "generated/Pulse.$mode.chart.json" "charts/Pulse/$mode.chart.json"
+  cp "generated/Test.$mode.chart.json" "charts/Test/$mode.chart.json"
 done
 ```
 

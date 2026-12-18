@@ -8,9 +8,17 @@ Play the melody with four buttons. Miss a note and that sound drops out while th
 
 **[Controls and wiring](docs/PLAY.en.md) · [Add a MIDI file](docs/MUSIC.en.md) · [Firmware design](docs/ENGINE.en.md) · [Troubleshooting](docs/DEBUG.en.md)**
 
+## Flash the prebuilt firmware
+
+**[TUNE v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)** · [NUCLEO-F401RE BIN](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/download/v1.0.0/TUNE-NUCLEO-F401RE-v1.0.0.bin) · [ST UM1724, Table 29](https://www.st.com/resource/en/user_manual/DM00105823-.pdf#page=59)
+
+![Signal wiring](docs/wiring.png)
+
+![Power and flashing sequence](docs/setup.png)
+
 ## Build and play
 
-The repository ships with one original song, [Pulse Lab](midi/Pulse.mid). It runs for about 32 seconds at 120 BPM in 4/4 time. Its 16 bars produce 60, 68 and 113 playable notes on Easy, Hard and Expert. The screenshots above come from the firmware renderer with simulated input.
+The repository ships with one original song, [Pulse Lab](midi/Test.mid). It runs for about 32 seconds at 120 BPM in 4/4 time. Its 16 bars produce 60, 68 and 113 playable notes on Easy, Hard and Expert. The screenshots above come from the firmware renderer with simulated input.
 
 The build was tested on Apple Silicon macOS with Python 3.9 and Apple Clang. Install the Xcode Command Line Tools for `cc` and a version of `clang` that supports the ARM target. If you downloaded a ZIP, open the extracted folder in a terminal and start at the third command.
 

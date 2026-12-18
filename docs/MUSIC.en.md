@@ -4,10 +4,10 @@
 
 ## Replace the sample
 
-1. Open [Pulse.mid](../midi/Pulse.mid) in a MIDI editor such as FL Studio. Solo each track, then change the first bar of the melody.
+1. Open [Test.mid](../midi/Test.mid) in a MIDI editor such as FL Studio. Solo each track, then change the first bar of the melody.
 2. Keep the track names and tempo. Export to `midi/MyLoop.mid`. Type 1 with PPQN timing is recommended. The reader accepts MIDI types 0 and 1 with PPQN timing. SMPTE timing is unsupported.
 3. Edit the first entry in [catalog.json](../catalog.json). Set `midi` to `MyLoop.mid`, `title` to `MY LOOP` and `revision` to 2. Update `bpm` if you changed the tempo.
-4. Run `python -B build.py` from the repository root. Inspect `generated/` for charts. Flash `build/TUNE.bin`. To restore the original sample, run `python tools/template.py`. This overwrites Pulse.mid. Restore the corresponding catalog entry too.
+4. Run `python -B build.py` from the repository root. Inspect `generated/` for charts. Flash `build/TUNE.bin`. To restore the original sample, run `python tools/template.py`. This overwrites Test.mid. Restore the corresponding catalog entry too.
 
 ## How tracks become inputs
 
@@ -40,9 +40,9 @@ Keep the first JSON object. Append an object like this to the same array and pro
 Build once, then copy all three charts. Set `"manual": true` on the corresponding song in the catalog.
 
 ```sh
-mkdir -p charts/Pulse
+mkdir -p charts/Test
 for mode in easy hard expert; do
-  cp "generated/Pulse.$mode.chart.json" "charts/Pulse/$mode.chart.json"
+  cp "generated/Test.$mode.chart.json" "charts/Test/$mode.chart.json"
 done
 ```
 

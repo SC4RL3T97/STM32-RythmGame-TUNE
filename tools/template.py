@@ -42,4 +42,4 @@ def compose():
             +track(b'Backing',1,bass)+track(b'Drums',9,drums))
 
 if __name__=='__main__':
-    Path('midi/Pulse.mid').write_bytes(compose())
+    Path('midi/Test.mid').write_bytes(compose())

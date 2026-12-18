@@ -11,9 +11,17 @@ A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and 
 
 **[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [문제 해결 기록](docs/DEBUG.md)**
 
+## 빌드 없이 바로 설치하기
+
+**[TUNE v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)** · [NUCLEO-F401RE BIN](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/download/v1.0.0/TUNE-NUCLEO-F401RE-v1.0.0.bin) · [ST UM1724, Table 29](https://www.st.com/resource/en/user_manual/DM00105823-.pdf#page=59)
+
+![보드 핀과 모듈별 결선도](docs/wiring.png)
+
+![전원 분기 및 펌웨어 설치 순서](docs/setup.png)
+
 ## 처음 실행하기
 
-공개판은 새로 작곡한 [PULSE LAB](midi/Pulse.mid) 한 곡으로 시작합니다. 120 BPM, 4/4박자, 16마디로 약 32초입니다. 세 난이도의 입력 수는 60 / 68 / 113개입니다. 위 이미지는 펌웨어 렌더러로 만든 예시입니다.
+공개판은 새로 작곡한 [PULSE LAB](midi/Test.mid) 한 곡으로 시작합니다. 120 BPM, 4/4박자, 16마디로 약 32초입니다. 세 난이도의 입력 수는 60 / 68 / 113개입니다. 위 이미지는 펌웨어 렌더러로 만든 예시입니다.
 
 macOS Apple Silicon, Python 3.9, Apple Clang에서 확인했습니다. Xcode Command Line Tools의 `cc`와 ARM 타깃을 지원하는 `clang`이 필요합니다. ZIP으로 받았다면 압축을 푼 폴더에서 세 번째 줄부터 실행하세요.
 

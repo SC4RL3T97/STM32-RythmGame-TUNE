@@ -23,6 +23,12 @@ Scroll speed changes how far ahead you see notes. Music tempo stays constant. An
 
 ## Parts and pin assignments
 
+**[TUNE v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)** · [NUCLEO-F401RE BIN](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/download/v1.0.0/TUNE-NUCLEO-F401RE-v1.0.0.bin) · [ST UM1724, Table 29](https://www.st.com/resource/en/user_manual/DM00105823-.pdf#page=59)
+
+![Signal wiring](wiring.png)
+
+![Power and flashing sequence](setup.png)
+
 | Part | Quantity | Wiring |
 |---|---:|---|
 | NUCLEO-F401RE | 1 | STM32F401RE, Arm Cortex-M4 |
