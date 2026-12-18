@@ -8,7 +8,3 @@ The firmware includes `Test.mid` (PULSE LAB, 120 BPM) with Easy, Hard and Expert
 
 ![결선도 / Signal wiring](https://raw.githubusercontent.com/SC4RL3T97/STM32-RythmGame-TUNE/v1.0.0/docs/wiring.png)
 ![전원과 설치 / Power and flashing](https://raw.githubusercontent.com/SC4RL3T97/STM32-RythmGame-TUNE/v1.0.0/docs/setup.png)
-
-호스트 테스트 및 ARM 빌드 통과. 실물 보드 검증은 미실시했습니다.
-
-Host tests and ARM build passed. This binary has not been tested on hardware.
