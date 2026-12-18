@@ -1,0 +1,24 @@
+name: Publish TUNE v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.0.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'SC4RL3T97/STM32-RythmGame-TUNE' && github.event.before == 'a46ee00de199413dd5027f9ef0a8458170273fab'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cp docs/{wiring,setup}.png midi/Test.mid firmware/
+          cd firmware
+          sha256sum -c SHA256SUMS.txt
+      - name: Publish verified firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 --target "$GITHUB_SHA" --title "TUNE v1.0.0 · NUCLEO-F401RE" --notes-file firmware/README.md firmware/*.bin firmware/*.png firmware/Test.mid firmware/SHA256SUMS.txt
