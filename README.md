@@ -11,6 +11,14 @@ A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and 
 
 **[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [문제 해결 기록](docs/DEBUG.md)**
 
+## 채보 편집기 · Windows / macOS
+
+[전체 프로젝트 ZIP 다운로드](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/archive/refs/heads/main.zip) · [설치 및 사용법](docs/EDITOR.md)
+
+압축을 풀고 Python 3.12를 설치하세요. Windows는 **Start.bat**, macOS는 터미널에서 **sh Start.command**로 실행합니다. 게임 실행과 펌웨어 빌드에는 Clang과 운영체제별 C 개발 도구가 필요합니다.
+
+![TUNE Chart Studio](docs/editor.png)
+
 ## 내 곡 추가하기
 
 FL Studio 등 MIDI 편집기에서 [Test.mid](midi/Test.mid)를 열고 **연주음(Main - Playable), 배경음(Backing), 드럼(Drums)** 세 트랙을 편집하세요. 새 파일로 저장한 뒤 [catalog.json](catalog.json)에 등록하고 빌드하면 EASY·HARD·EXPERT 채보가 자동으로 만들어집니다. [두 번째 곡 추가와 노트 직접 편집](docs/MUSIC.md)
@@ -27,16 +35,7 @@ FL Studio 등 MIDI 편집기에서 [Test.mid](midi/Test.mid)를 열고 **연주�
 
 공개판은 새로 작곡한 [PULSE LAB](midi/Test.mid) 한 곡으로 시작합니다. 120 BPM, 4/4박자, 16마디로 약 32초입니다. 세 난이도의 입력 수는 60 / 68 / 113개입니다. 위 이미지는 펌웨어 렌더러로 만든 예시입니다.
 
-macOS Apple Silicon, Python 3.9, Apple Clang에서 확인했습니다. Xcode Command Line Tools의 `cc`와 ARM 타깃을 지원하는 `clang`이 필요합니다. ZIP으로 받았다면 압축을 푼 폴더에서 세 번째 줄부터 실행하세요.
-
-```sh
-git clone https://github.com/SC4RL3T97/STM32-RythmGame-TUNE.git
-cd STM32-RythmGame-TUNE
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -B build.py
-```
+[편집기](docs/EDITOR.md)의 **Build**를 사용하거나 의존성을 설치한 가상환경에서 저장소 루트의 `python -B build.py`를 실행하세요.
 
 - **보드 없이 검증** — 한 명령으로 MIDI 변환, OLED 데이터 생성, 호스트의 수동 입력 모의 테스트와 자동 연주, 오디오 검사, ARM 링크를 수행합니다. 마지막에 `OK  build/TUNE.bin`이 표시됩니다.
 - **보드에서 실행** — [전원과 핀 배치](docs/PLAY.md)를 확인하세요. ST-LINK USB로 연결한 뒤 STM32CubeProgrammer에서 ST-LINK/SWD를 선택하고 `build/TUNE.bin`을 `0x08000000`에 기록합니다. Verify 후 리셋합니다. 기존 보드의 기록이 필요하면 쓰기 전에 플래시를 백업하세요.
@@ -46,7 +45,7 @@ python -B build.py
 
 | 목적 | 시작할 파일 |
 |---|---|
-| 내 MIDI로 교체 | [곡 목록](catalog.json), [예제 생성기](tools/template.py), [채보 생성기](tools/pack.py) |
+| 내 MIDI로 교체 | [곡 목록](catalog.json), [예제 생성기](tools/template.py), [채보 생성기](tools/arrange.py) |
 | 판정 범위, 동시 발음, 음색 | [상수와 데이터](include/rhythm.h), [엔진](src/rhythm.c) |
 | 조작, 튜토리얼, 옵션, 결과 | [게임 상태](src/game_app.c), [버튼](src/buttons.c) |
 | 화면과 조명 | [렌더러](src/display.c), [화면 구성](src/duo_ui.inc), [LED](src/rgb_led.c) |

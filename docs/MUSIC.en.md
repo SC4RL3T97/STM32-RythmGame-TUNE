@@ -2,6 +2,8 @@
 
 [한국어](MUSIC.md) · **English** · [Home](../README.en.md) · [Scoring](ENGINE.en.md)
 
+Use [Chart Studio](EDITOR.en.md) for visual editing. For the manual instructions below, use `.tune/catalog.json` if it exists. Otherwise use the root catalog.
+
 ## Add a second song
 
 1. Open [Test.mid](../midi/Test.mid) in a MIDI editor such as FL Studio. Edit the melody, backing and drums independently. Keep the track names below.
@@ -34,7 +36,7 @@ Preserve track names. Without them, the reader uses pitch and instrument program
 
 ## How the four lanes are assigned
 
-[pack.py](../tools/pack.py) takes timing from melody onsets. Simultaneous pitches share a key. Lane selection follows a repeating pattern, with adjustments for occupied lanes and repeated taps. Pitch does not determine the button.
+[arrange.py](../tools/arrange.py) takes timing from melody onsets. Simultaneous pitches share a key. Lane selection follows a repeating pattern, with adjustments for occupied lanes and repeated taps. Pitch does not determine the button.
 
 | Mode | Minimum melody gap | Preferred pattern | Inputs in Test.mid | Holds included | Added drum hits |
 |---|---:|---|---:|---:|---:|
