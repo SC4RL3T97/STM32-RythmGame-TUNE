@@ -1,5 +1,7 @@
 # TUNE · STM32 4키 리듬게임
 
+**한국어** · [English](README.en.md)
+
 **NUCLEO-F401RE 한 대로 화면, 입력, 채점, 16음 합성과 조명을 처리하는 독립형 아케이드 게임.**
 A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and a MIDI-to-C build pipeline.
 

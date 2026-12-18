@@ -1,5 +1,7 @@
 # MIDI 한 곡에서 3개 채보 만들기
 
+**한국어** · [English](MUSIC.en.md)
+
 [처음으로](../README.md) · [판정 엔진](ENGINE.md)
 
 ## 가장 짧은 실습

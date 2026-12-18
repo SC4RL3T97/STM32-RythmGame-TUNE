@@ -1,5 +1,7 @@
 # 소프트웨어 설계
 
+**한국어** · [English](ENGINE.en.md)
+
 [처음으로](../README.md) · [문제 해결](DEBUG.md)
 
 ## 게임의 시간은 소리가 결정한다

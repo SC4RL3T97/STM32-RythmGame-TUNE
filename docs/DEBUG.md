@@ -1,5 +1,7 @@
 # 개발 중 만난 문제와 확인 방법
 
+**한국어** · [English](DEBUG.en.md)
+
 [홈](../README.md) · [엔진 설계](ENGINE.md) · [곡 교체](MUSIC.md)
 
 ## 1. 화면을 통째로 그릴 수 없었다
