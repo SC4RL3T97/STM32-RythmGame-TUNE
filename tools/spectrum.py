@@ -1,10 +1,11 @@
 # Run from repository root after compiling the soundtrack.
 import numpy as np, subprocess as sp, io, struct
 from pathlib import Path
+from host import CC, EXE
 from tempfile import TemporaryDirectory
 with TemporaryDirectory() as tmp:
-    exe=tmp+'/pcm'
-    sp.run(['cc','-O2','-Iinclude','-DALL_SONGS=1','-DUSER_AUTOPLAY_CYCLE_TEST=5','tools/spectrum_pcm.c','src/rhythm.c','src/song_catalog.c',*map(str,Path('build/host').glob('*.o')),'-o',exe],check=True)
+    exe=str(Path(tmp)/('pcm'+EXE))
+    sp.run([CC,'-O2','-Iinclude','-DALL_SONGS=1','-DUSER_AUTOPLAY_CYCLE_TEST=5','tools/spectrum_pcm.c','src/rhythm.c','src/song_catalog.c',*map(str,Path('build/host').glob('*.o')),'-o',exe],check=True)
     stream=io.BytesIO(sp.check_output([exe]))
 edges=[32,90,180,350,650,1100,2000,3600,8000]
 offset=[0]; lines=[]

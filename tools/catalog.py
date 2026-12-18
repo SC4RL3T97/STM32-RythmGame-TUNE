@@ -2,10 +2,14 @@
 import json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'catalog.json'
+def active_catalog(root=ROOT):
+    local = root/'.tune/catalog.json'
+    return local if local.exists() else root/'catalog.json'
+
 CAPACITY = 9
 
-def read_catalog(path=SOURCE):
+def read_catalog(path=None, root=ROOT):
+    path = path or active_catalog(root)
     tracks=json.loads(path.read_text())
     if not isinstance(tracks,list) or not 1<=len(tracks)<=CAPACITY:
         raise ValueError('catalog must have 1..9 songs')
@@ -23,13 +27,13 @@ def read_catalog(path=SOURCE):
                 raise ValueError(f'{slug}: {key} exceeds display width or uses unsupported glyphs')
         if not re.fullmatch(r'[A-Za-z0-9_/-]+\.mid',t['midi']) or t['midi'].startswith('/'):
             raise ValueError(slug+': invalid MIDI path')
-        p=ROOT/'midi'/t['midi']
+        p=root/'midi'/t['midi']
         if not p.is_file() or p.stem in stems:raise ValueError(f'{slug}: missing MIDI or duplicate stem {p}')
         stems.add(p.stem)
         if type(t.get('manual',False))!=bool:raise ValueError(slug+': manual must be boolean')
         if t.get('manual',False):
             for mode in ('easy','hard','expert'):
-                src=ROOT/'charts'/slug/(mode+'.chart.json')
+                src=root/'charts'/slug/(mode+'.chart.json')
                 if not src.is_file():raise ValueError(f'{slug}: missing {src}')
     return tracks
 

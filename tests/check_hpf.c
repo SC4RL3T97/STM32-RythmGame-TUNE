@@ -3,7 +3,14 @@
 #include <assert.h>
 #include <stdio.h>
 #include <math.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 int main(void){
+#ifdef _WIN32
+    _setmode(_fileno(stdin), _O_BINARY);
+#endif
  const int freq[]={50,100,150,300,500,1000,3000};
  const double target[]={-15.69,-10.01,-7.0,-3.01,-1.33,-0.37,-0.034};
  for(unsigned j=0;j<7;j++){

@@ -12,8 +12,7 @@ def run(*argv):
 def py(script,*args):
     run(sys.executable,'-B','tools/'+script+'.py',*args)
 
-flags=['-Iinclude','-DALL_SONGS=1','-DAUDIO_MONO=1','-DWS2812=1','-DUSER_AUTOPLAY_CYCLE_TEST=5',
-       '-DOLED_SH1106=0','-DTFT_TURBO=0','-DPORT_TEST_TITLE="TUNE"']
+from host import CC, FLAGS as flags, MATH, EXE
 out=Path('build')
 host=out/'host'
 host.mkdir(parents=True,exist_ok=True)
@@ -24,17 +23,17 @@ packs=[]
 for s in read_catalog():
     file='generated/pack_'+s['id']+'.c'
     packs.append(file)
-    run('cc','-O2',*flags,'-c',file,'-o',host/(s['id']+'.o'))
+    run(CC,'-O2',*flags,'-c',file,'-o',host/(s['id']+'.o'))
 py('spectrum')
 stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')
 Path('src/build_stamp.h').write_text('#define TUNE_BUILD_TIME "'+stamp+'"\n')
 common=['src/'+x+'.c' for x in ('rhythm','game_app','buttons','song_catalog','save_store','ui_audio')]
 for test in sorted(Path('tests').glob('*.c')):
-    exe=out/test.stem
-    run('cc','-O2',*flags,test,*common,*sorted(host.glob('*.o')),'-lm','-o',exe)
+    exe=out/(test.stem+EXE)
+    run(CC,'-O2',*flags,test,*common,*sorted(host.glob('*.o')),*MATH,'-o',exe)
     if test.stem=='check_hpf':
-        run('cc','-O2',*flags,'tools/pcm.c',*common,*sorted(host.glob('*.o')),'-o',out/'audio')
-        with subprocess.Popen([out/'audio'],stdout=subprocess.PIPE) as audio:
+        run(CC,'-O2',*flags,'tools/pcm.c',*common,*sorted(host.glob('*.o')),'-o',out/('audio'+EXE))
+        with subprocess.Popen([out/('audio'+EXE)],stdout=subprocess.PIPE) as audio:
             subprocess.run([exe],stdin=audio.stdout,check=True)
             assert audio.wait()==0
     else:
@@ -42,7 +41,7 @@ for test in sorted(Path('tests').glob('*.c')):
 objects=[]
 for f in [*sorted(Path('src').glob('*.c')),Path('src/startup.S'),*map(Path,packs)]:
     obj=out/(f.name+'.o')
-    run('clang','--target=arm-none-eabi','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft',
+    run(CC,'--target=arm-none-eabi','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft',
         '-ffreestanding','-fno-builtin','-fno-unwind-tables','-fno-asynchronous-unwind-tables',
         '-Oz','-Wall','-Wextra','-Werror',*flags,'-c',f,'-o',obj)
     objects.append(obj)
