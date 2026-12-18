@@ -1,0 +1,46 @@
+# TUNE · STM32 4키 리듬게임
+
+**NUCLEO-F401RE 한 대로 화면, 입력, 채점, 16음 합성과 조명을 처리하는 독립형 아케이드 게임.**
+A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and a MIDI-to-C build pipeline.
+
+네 개의 버튼으로 멜로디를 직접 연주합니다. 노트를 놓치면 그 음이 빠지고 반주와 드럼은 계속됩니다. 플레이 중에는 PC나 SD 카드가 필요 없습니다.
+
+![타이틀, 곡 선택, 난이도 설정, 연주, 결과, 타이밍 통계](docs/flow.png)
+
+**[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [문제 해결 기록](docs/DEBUG.md)**
+
+## 처음 실행하기
+
+공개판은 새로 작곡한 [PULSE LAB](midi/Pulse.mid) 한 곡으로 시작합니다. 120 BPM, 4/4박자, 16마디로 약 32초입니다. 세 난이도의 입력 수는 60 / 68 / 113개입니다. 위 이미지는 펌웨어 렌더러로 만든 예시입니다.
+
+macOS Apple Silicon, Python 3.9, Apple Clang에서 확인했습니다. Xcode Command Line Tools의 `cc`와 ARM 타깃을 지원하는 `clang`이 필요합니다. ZIP으로 받았다면 압축을 푼 폴더에서 세 번째 줄부터 실행하세요.
+
+```sh
+git clone https://github.com/SC4RL3T97/STM32-RythmGame-TUNE.git
+cd STM32-RythmGame-TUNE
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -B build.py
+```
+
+- **보드 없이 검증** — 한 명령으로 MIDI 변환, OLED 데이터 생성, 호스트의 수동 입력 모의 테스트와 자동 연주, 오디오 검사, ARM 링크를 수행합니다. 마지막에 `OK  build/TUNE.bin`이 표시됩니다.
+- **보드에서 실행** — [전원과 핀 배치](docs/PLAY.md)를 확인하세요. ST-LINK USB로 연결한 뒤 STM32CubeProgrammer에서 ST-LINK/SWD를 선택하고 `build/TUNE.bin`을 `0x08000000`에 기록합니다. Verify 후 리셋합니다. 기존 보드의 기록이 필요하면 쓰기 전에 플래시를 백업하세요.
+- **첫 테스트** — 타이틀에서 START, 다시 START로 연습을 건너뛰고 PULSE LAB → EASY를 선택하세요. 파란 USER 버튼으로 첫 곡의 EXPERT 자동 연주도 확인할 수 있습니다.
+
+## 무엇을 바꿀 수 있나요?
+
+| 목적 | 시작할 파일 |
+|---|---|
+| 내 MIDI로 교체 | [곡 목록](catalog.json), [예제 생성기](tools/template.py), [채보 생성기](tools/pack.py) |
+| 판정 범위, 동시 발음, 음색 | [상수와 데이터](include/rhythm.h), [엔진](src/rhythm.c) |
+| 조작, 튜토리얼, 옵션, 결과 | [게임 상태](src/game_app.c), [버튼](src/buttons.c) |
+| 화면과 조명 | [렌더러](src/display.c), [화면 구성](src/duo_ui.inc), [LED](src/rgb_led.c) |
+| 핀, DMA, 인터럽트 | [핀 정의](include/board_config.h), [보드 제어](src/board_f401.c), [실행 루프](src/main.c) |
+| 기록과 설정 | [저장 형식](src/save_store.c), [플래시](src/save_flash_f401.c) |
+
+## 공개판의 범위
+
+기존 시연판은 4곡 12채보였습니다. 공개판은 같은 게임 구조에 새 예제곡과 범용 변환기를 사용합니다. 시연판 곡의 MIDI·연주 데이터·채보·스펙트럼·바이너리와 실명이 담긴 발표 원본은 포함하지 않습니다. 발표의 기술 내용은 위 문서에 정리했습니다. 외장 CAD와 시연 영상은 포함하지 않습니다.
+
+[MIT License](LICENSE) · 소스, 문서 및 이 저장소에서 생성한 예제곡에 적용합니다. 추가 곡은 배포 권한을 확인하고 사용하세요.
