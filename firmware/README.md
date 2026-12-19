@@ -6,5 +6,7 @@
 
 The firmware includes `Test.mid` (PULSE LAB, 120 BPM) with Easy, Hard and Expert charts. Press START to play or the blue USER button for an Expert demo. Back up your flash before programming.
 
-![결선도 / Signal wiring](https://raw.githubusercontent.com/SC4RL3T97/STM32-RythmGame-TUNE/v1.0.0/docs/wiring.png)
-![전원과 설치 / Power and flashing](https://raw.githubusercontent.com/SC4RL3T97/STM32-RythmGame-TUNE/v1.0.0/docs/setup.png)
+![결선도 / Signal wiring](../docs/wiring.png)
+![전원과 설치 / Power and flashing](../docs/setup.png)
+
+기존 릴리스의 체크섬은 [v1.0.0 첨부 파일](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0)에 적용됩니다. The checksum list covers the original release assets.

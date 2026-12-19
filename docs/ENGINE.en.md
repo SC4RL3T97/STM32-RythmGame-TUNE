@@ -6,18 +6,7 @@
 
 Counting display frames would make timing depend on how long the previous frame took to draw. TUNE tracks song position in 16 kHz audio samples. The display reads the current game state.
 
-```mermaid
-flowchart TD
-  A["Boot and load settings"] --> B["Initialize displays and start I²S DMA"]
-  B --> C["Audio DMA interrupt every 4 ms"]
-  B --> D["Main loop on a 1 ms SysTick clock"]
-  C --> E["Read switches, debounce and judge"]
-  E --> F["Synthesize 64 frames into the free half"]
-  D --> G["Copy game state"]
-  G --> H["Update lanes and score"]
-  G --> I["Update OLED and LEDs"]
-  G --> J["Save changed records"]
-```
+![Audio and main loop scheduling](timing.png)
 
 1. [startup.S](../src/startup.S) initializes memory. [main.c](../src/main.c) prepares the clock, peripherals, game state, saved records and displays.
 2. [DMA1 Stream 4](../src/board_f401.c) sends 16-bit audio to I²S2. At half transfer (HT), the CPU refills the first half while DMA reads the second. Transfer complete (TC) reverses the roles. Each half lasts 64 ÷ 16,000 = 4 ms.

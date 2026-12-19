@@ -6,7 +6,7 @@ Play the melody with four buttons. Miss a note and that sound drops out while th
 
 ![Title, song selection, difficulty, gameplay, score and timing breakdown](docs/flow.png)
 
-**[Controls and wiring](docs/PLAY.en.md) · [Add a MIDI file](docs/MUSIC.en.md) · [Firmware design](docs/ENGINE.en.md) · [Troubleshooting](docs/DEBUG.en.md)**
+**[Controls and wiring](docs/PLAY.en.md) · [Add a MIDI file](docs/MUSIC.en.md) · [Firmware design](docs/ENGINE.en.md) · [11 engineering problems and fixes](docs/DEBUG.en.md)**
 
 ## Chart Studio · Windows / macOS
 

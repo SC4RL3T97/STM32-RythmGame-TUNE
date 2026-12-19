@@ -9,7 +9,7 @@ A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and 
 
 ![타이틀, 곡 선택, 난이도 설정, 연주, 결과, 타이밍 통계](docs/flow.png)
 
-**[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [문제 해결 기록](docs/DEBUG.md)**
+**[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [개발 중 만난 11가지 문제와 해결 과정](docs/DEBUG.md)**
 
 ## 채보 편집기 · Windows / macOS
 
