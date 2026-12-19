@@ -19,7 +19,7 @@ The desktop prototype separated melody, backing and drums and mapped notes to fo
 |---|---|
 | Stale notes or slow transitions | Batched changed rows and alternated patch buffers. Cached digits, key images and beam tables in RAM. Removed full fades when changing tracks. |
 | Secondary output competed with audio | After trials disabling the OLED and spectrum, retained the title and updated only eight precomputed bands. Replaced brightness selection with a fixed cap. |
-| Bass and dense passages distorted | Moved from a 120 Hz to a 300 Hz filter and adjusted limiting. The 8/3/5 voice allocation gained adaptive attenuation and smoothing during replacement. |
+| Bass and dense passages distorted | Moved from a 120 Hz to a 300 Hz filter and adjusted limiting. The 8/3/5 voice allocation gained adaptive attenuation and smoothing during replacement. During play on the board, some speaker noise remained, but it was quiet enough that it no longer interfered with gameplay. |
 
 19일 — 재사용 가능한 공개판
 1. Test.mid replaced the demonstration catalog. [v1.0.0](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/releases/tag/v1.0.0) packages the board binary, wiring and setup guides, sample MIDI and checksums.

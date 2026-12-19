@@ -35,7 +35,7 @@ The synth allocates eight melody voices, three bass voices and five drum voices.
 
 | Output | Refresh interval | Strategy |
 |---|---|---|
-| Falling notes | About 16.7 ms target | SPI1 at 9.5 MHz with DMA2. Combine adjacent changed rows and prioritize lanes. |
+| Falling notes | About 16.7 ms target | SPI1 at 9.5 MHz with DMA2. Combine adjacent changed rows and prioritize lanes. When many notes appear on screen at once, the larger redraw area can cause brief stutters in note movement. |
 | Score and combo / progress | At least 32 ms / 100 ms | Send changed digits and regions only. |
 | OLED spectrum | Up to 8 Hz | Eight 4-bit bands per 2,000 samples |
 | Side LEDs | About 32 ms | TIM3 CH1 PWM and DMA1 Stream 2. White beats and mirrored judgment colors. |

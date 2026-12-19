@@ -23,6 +23,8 @@
 
 A single full-color frame would exceed available SRAM by 54 KiB. [display.c](../src/display.c) draws small patches into alternating buffers. Lanes, the judgment line and buttons take priority during fast passages. The score renderer compares old and new digits and redraws only the changed area.
 
+When many notes appear on screen at once, the larger redraw area can cause brief stutters in note movement. Judgment timing follows the audio sample clock.
+
 **Check** the top of each lane and the judgment line during chords and holds. For stale pixels, verify that DMA has finished before a buffer is reused and that a failed transfer invalidates the cached state. Rapidly change selections and compare the highlighted entry with the song that starts. The current firmware simplifies scene transitions to fades.
 
 ### When a note stays at the top of a lane
@@ -56,7 +58,7 @@ An audio interrupt can change the score or note position while the display is co
 During prototype tests the game sometimes kept running while sound broke up or disappeared. Swapping amplifiers alone did not eliminate the symptom. Trials included disabling OLED updates, removing the spectrum, limiting LED brightness and changing gain and filters. Those tests did not isolate a single failed component.
 
 - **Missed buffer deadlines.** When HT and TC are both pending, the handler fills the half that DMA is not reading. The [board driver](../src/board_f401.c) monitors stalled streams and errors. The main loop defers OLED transfers when time is tight.
-- **Distortion under heavy polyphony.** The mixer adjusts gain with active voice count, filters low frequencies and limits peaks. The filter reduced reported bass distortion. Residual noise in dense passages still needs hardware checks.
+- **Distortion under heavy polyphony.** The mixer adjusts gain with active voice count, filters low frequencies and limits peaks. During play on the board, some speaker noise remained, but it was quiet enough that it no longer interfered with gameplay.
 - **Isolate the condition.** Compare the same passage at 0%, 20% and 30% volume. Stop increasing volume if distortion appears. Hold volume constant and change one variable at a time, such as the limiter, LED load or OLED updates. Check supply branches, common ground, voltage at the amplifier and LRCLK, BCLK and DIN connections. Log a single click after saving separately from repeating playback noise.
 
 [check_hpf.c](../tests/check_hpf.c) measures filter response at 50, 100, 150, 300, 500, 1,000 and 3,000 Hz and processes synthesized audio. [check_limiter.c](../tests/check_limiter.c) sweeps all signed 16-bit inputs across 129 blend levels and checks monotonicity, symmetry and limits. [check_poly.c](../tests/check_poly.c) exercises 1–16 voices and voice replacement. Physical amplifier noise requires a board and speaker test.

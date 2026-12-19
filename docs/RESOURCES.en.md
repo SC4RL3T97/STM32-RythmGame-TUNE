@@ -16,7 +16,7 @@ These memory figures come from a clean build with Test.mid and three difficultie
 | 320 × 240 × 16 ÷ 9.5 MHz ≈ 129.35 ms | Minimum full TFT transfer time. Even ignoring commands and stalls, the ceiling is about 7.73 full frames per second. |
 | 9.5 MHz ÷ 16 ÷ 60 ≈ 9,896 | Ideal RGB565 pixels per 60 Hz interval. That is only 12.9% of the panel, motivating dirty-region transfers. |
 
-The [main loop](../src/main.c) targets about 16.7 ms in the real-time play phase and 33.3 ms elsewhere. It carries the fractional millisecond remainder forward to avoid rounding drift. The 60 Hz target applies to note updates. The TFT_TARGET_FPS definition alone does not determine cadence.
+The [main loop](../src/main.c) targets about 16.7 ms in the real-time play phase and 33.3 ms elsewhere. It carries the fractional millisecond remainder forward to avoid rounding drift. The 60 Hz target applies to note updates. When many notes appear on screen at once, the larger redraw area can cause brief stutters in note movement. The TFT_TARGET_FPS definition alone does not determine cadence.
 An audio fault counter change sets a pressure counter to 30. Ordinary OLED pages require 5 ms of slack, with a 24 ms starvation override outside real-time play. Lane repair requires 5 ms and spectrum updates require 6 ms. Pressure suppresses both. These are [scheduling thresholds](../src/main.c), not measured task durations.
 
 ## Static RAM by object
