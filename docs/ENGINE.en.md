@@ -50,4 +50,4 @@ The Cortex-M4 runs at 76 MHz with 96 KiB of SRAM. A 320 × 240 RGB565 frame need
 
 Two 16 KiB banks at 0x08004000–0x0800BFFF hold records in the 512 KiB flash. [save_store.c](../src/save_store.c) tracks checksums and sequence numbers. Firmware briefly suspends audio DMA for writes. Best scores, scroll speed, timing correction and limiter settings persist. Autoplay cannot replace a manual best score.
 
-The four-song demonstration image occupied 384,152 bytes, leaving 140,136 bytes. Two additional songs of comparable size would bring the estimate to six. Nine save slots do not guarantee room for nine songs. Note count, charts and spectrum length determine the final size. Check the linker report for your catalog. Static SRAM excludes the runtime stack.
+The four-song demonstration image occupied 384,152 bytes, leaving 140,136 bytes. In a separate build, the team tested six songs on the NUCLEO-F401RE with 18 charts across three difficulties. Nine save slots do not guarantee room for nine songs. Note count, charts and spectrum length determine the final size. Check the linker report for your catalog. Static SRAM excludes the runtime stack.

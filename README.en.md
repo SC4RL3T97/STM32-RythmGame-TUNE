@@ -34,6 +34,8 @@ Open [Test.mid](midi/Test.mid) in a MIDI editor such as FL Studio. Edit the thre
 
 The repository ships with one original song, [Pulse Lab](midi/Test.mid). It runs for about 32 seconds at 120 BPM in 4/4 time. Its 16 bars produce 60, 68 and 113 playable notes on Easy, Hard and Expert. The screenshots above come from the firmware renderer with simulated input.
 
+**Song capacity** — During development, the NUCLEO-F401RE ran six songs with three difficulty charts each (18 charts in total). You can add songs while the firmware fits in the remaining flash and a catalog slot is available. The current catalog supports up to nine songs.
+
 Use **Build** in [Chart Studio](docs/EDITOR.en.md) or run `python -B build.py` from the repository root in an activated virtual environment with the dependencies installed.
 
 1. **Test without hardware.** The build converts MIDI, generates spectrum data, simulates manual and automatic play, runs audio checks, then links the ARM image. Look for `OK  build/TUNE.bin`.

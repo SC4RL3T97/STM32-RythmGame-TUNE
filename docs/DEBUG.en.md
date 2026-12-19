@@ -144,7 +144,7 @@ Autoplay checks timing and result flow. Use F5 in the [editor](EDITOR.en.md) to 
 
 ## 9. Song count alone cannot predict capacity
 
-All three charts share source notes. Each chart stores timing, lanes and references to those notes. Precomputed spectra also consume flash. A four-song prototype used 384,152 bytes, leaving 140,136 bytes out of 512 KiB. The six-song estimate came from that material. Nine score slots do not guarantee room for nine songs.
+All three charts share source notes. Each chart stores timing, lanes and references to those notes. Precomputed spectra also consume flash. A four-song prototype used 384,152 bytes, leaving 140,136 bytes out of 512 KiB. In a separate build, the team tested six songs on the NUCLEO-F401RE with 18 charts across three difficulties. Nine score slots do not guarantee room for nine songs.
 
 Compare flash and static RAM separately at the end of the [build](../build.py). Trim unnecessary passages or duplicate tracks if flash overflows. Inspect buffers and caches if RAM overflows. An earlier prototype required 24 KiB free. The [public linker](../tools/link_macos.py) reserves at least 4 KiB for the stack. Static RAM figures exclude runtime stack use.
 

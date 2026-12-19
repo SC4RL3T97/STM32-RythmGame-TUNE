@@ -34,6 +34,8 @@ Preserve track names. Without them, the reader uses pitch and instrument program
 - `beat` sets the preview start and `beats` sets its length. At 120 BPM the example starts four seconds into the music and plays for twelve seconds. Keep the preview within the song. Check the fixed-BPM count-in and preview separately for songs with tempo changes.
 - The converter allows up to 180 seconds including lead-in and tail, 8,192 inputs per difficulty and 65,535 notes per song. Flash can fill up sooner.
 
+During development, the NUCLEO-F401RE ran six songs with three difficulty charts each (18 charts in total). Use six as a reference. Check the final BIN size after each addition because note counts, charts and spectrum data vary by song.
+
 ## How the four lanes are assigned
 
 [arrange.py](../tools/arrange.py) takes timing from melody onsets. Simultaneous pitches share a key. Lane selection follows a repeating pattern, with adjustments for occupied lanes and repeated taps. Pitch does not determine the button.
