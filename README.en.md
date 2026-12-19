@@ -8,6 +8,8 @@ Play the melody with four buttons. Miss a note and that sound drops out while th
 
 **[Controls and wiring](docs/PLAY.en.md) · [Add a MIDI file](docs/MUSIC.en.md) · [Firmware design](docs/ENGINE.en.md) · [11 engineering problems and fixes](docs/DEBUG.en.md)**
 
+**Engineering guide**　[Architecture](docs/ARCHITECTURE.en.md) · [Source map](docs/CODE.en.md) · [Resource budgets](docs/RESOURCES.en.md) · [Part choices](docs/PARTS.en.md) · [History](docs/HISTORY.en.md)
+
 ## Chart Studio · Windows / macOS
 
 [Download the complete project](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/archive/refs/heads/main.zip) · [Installation and controls](docs/EDITOR.en.md)

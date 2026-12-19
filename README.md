@@ -11,6 +11,8 @@ A standalone four-key rhythm game for STM32F401RE, with real-time synthesis and 
 
 **[게임과 조립](docs/PLAY.md) · [MIDI 넣기](docs/MUSIC.md) · [펌웨어 설계](docs/ENGINE.md) · [개발 중 만난 11가지 문제와 해결 과정](docs/DEBUG.md)**
 
+**설계와 개발 과정**　[전체 구조](docs/ARCHITECTURE.md) · [소스와 함수](docs/CODE.md) · [자원 분석](docs/RESOURCES.md) · [부품 선택](docs/PARTS.md) · [개발 이력](docs/HISTORY.md)
+
 ## 채보 편집기 · Windows / macOS
 
 [전체 프로젝트 ZIP 다운로드](https://github.com/SC4RL3T97/STM32-RythmGame-TUNE/archive/refs/heads/main.zip) · [설치 및 사용법](docs/EDITOR.md)

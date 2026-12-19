@@ -2,6 +2,8 @@
 
 [한국어](ENGINE.md) · **English** · [Home](../README.en.md) · [Troubleshooting](DEBUG.en.md)
 
+[Architecture](ARCHITECTURE.en.md) · [Source map](CODE.en.md) · [Resource budgets](RESOURCES.en.md) · [Part choices](PARTS.en.md) · [History](HISTORY.en.md)
+
 ## Audio keeps time
 
 Counting display frames would make timing depend on how long the previous frame took to draw. TUNE tracks song position in 16 kHz audio samples. The display reads the current game state.
